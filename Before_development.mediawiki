@@ -1,0 +1,371 @@
+<span style="font-size: small"> [[Home|<< prev]] </span> <span style="font-size: medium"> | [[Home|1]] ['''2'''] [[During development|3]] [[After development|4]] | </span> <span style="font-size: small"> [[After development|next >>]] </span>
+
+<p align="right">[http://forge.universaal.org/mediawiki/index.php?title=ServicesWiki&action=pdfbook  Download all wiki pages of this project as a PDF book]</p> 
+
+<font size="6">Before Development</font>
+
+
+__TOC__
+
+
+
+= Prerrequirements =
+The first step is to understand basics on universAAL. To achieve this aim it should be consulted the Reference Documentation[http://forge.universaal.org/wiki/support:Developer_Handbook_0] where a summary of the universAAL platform is provided along Chapter 1 - Platform Architecture Overview [http://forge.universaal.org/wiki/support:Developer_Handbook_1]. Also, Chapter 2 - Development Environment Setup [http://forge.universaal.org/wiki/support:Developer_Handbook_2] explains how to install the development environment (JDK[http://forge.universaal.org/wiki/support:Developer_Handbook_2#Installing_Java], Maven[http://forge.universaal.org/wiki/support:Developer_Handbook_2#Installing_Maven], MySQL[http://forge.universaal.org/wiki/support:Developer_Handbook_2#Installing_MySQL_.28optional.29] and Eclipse[http://forge.universaal.org/wiki/support:Developer_Handbook_2#Installing_Eclipse] with the needed plugins: AAL Studio) together with the SVN client[http://forge.universaal.org/wiki/support:Developer_Handbook_2#Installing_a_Subversion-client] and configure the settings[http://forge.universaal.org/wiki/support:Developer_Handbook_2#Configuring_your_Maven_settings]. Next step is getting the universAAL source code[http://forge.universaal.org/wiki/support:Developer_Handbook_2#Getting_the_universAAL_sources]. Some interesting SVN links from where it is available are:
+
+* Ontologies: http://forge.universaal.org/svn/ontologies
+* Middleware: http://forge.universaal.org/svn/middleware
+* User Interface Framework: http://forge.universaal.org/svn/uaal_ui
+* Security: http://forge.universaal.org/svn/uaalsecurity
+* Context: http://forge.universaal.org/svn/uaal_context
+* New uAAL Services: http://forge.universaal.org/svn/new_services
+
+= Project Management =
+
+== Gforge ==
+'''Gforge''' [http://forge.universaal.org/wiki/support:Developer_Handbook_2#Getting_the_universAAL_sources] is a tool used for project management. It is organized in projects, where each one has mainly an associated '''Issue tracker''', '''Wiki''' and '''SVN'''. 
+
+Projects in universAAL are managed within GForge projects. Currently exists two GForge projects for WP4: 
+* [http://forge.universaal.org/gf/project/old_service/ Original AAL Services]: This contains service code from previous projects (AMIGO, GENESYS, MPOWER, OASIS, PERSONA, SOPRANO)
+** [http://forge.universaal.org/svn/old_service SVN]
+** [http://forge.universaal.org/wiki/old_service:Home Wiki]
+** [http://forge.universaal.org/gf/project/old_service/tracker/ Issue tracker]
+* [http://forge.universaal.org/gf/project/new_services/ universAAL AAL Services]: This will contain code of the new uAAL services.
+** [http://forge.universaal.org/svn/new_services/ SVN]
+** [http://forge.universaal.org/wiki/Home Wiki]
+** [http://forge.universaal.org/gf/project/new_services/tracker/ Issue tracker]
+
+In following sections are provided further details about each part:
+
+=== Issue Tracker ===
+Issue tracker is intended to:
+* Manage detected bugs.
+* Give/receive support: Problems to run the code, etc.
+* Feature request: Suggest new functionalities that are not there.
+
+For further information consult '''D2.3-D - universAAL integration and testing strategy and Issue Tracker - Software management, continuous integration, testing strategy and issue tracker - Part I, Appendix A. Quick Developer Reference ''' [https://project.sintef.no/eRoom/ikt/ICT-20097-ICTAgeing/0_6a809].
+
+=== Wiki ===
+This tool will be used to make available information about development and services within WP4 [http://forge.universaal.org/wiki/Home].
+
+=== SVN ===
+SVN [http://subversion.apache.org/] is a software versioning and a revision control system aimed at developers to maintain current and historical versions of files such as source code, web pages and documentation. In WP4, conventions for the SVN structure are the following:
+* ''Trunk/service_name/bundle'': Current version of the code
+* ''Branch/service_name/bundle'': Pararel development to the current version of the code, which include some modifications
+* ''Tag/service_name/bundle'': Closed versions of the code
+
+= universAAL tools =
+In order to develop new services, universAAL provides a wide number of tools that will make your developments easier. All these tools will be included in the AAL Studio. More information about how to install AAL Studio and how to install and start using the tools can be found here [http://forge.universaal.org/mediawiki/index.php?title=uaaltools:AAL_Studio_overview_and_installation].
+
+
+= Strategy for WP4 Ontologies =
+Since there is a clear problem while synchronizing WP4 ontologies with WP2 ontologies, we need to change the approach for WP4 ontologies, and make it more WP2 compliant.
+
+== WP4 ontologies repository ==
+# All WP4 ontologies are to be located inside the SAME folder in the SVN.
+# All WP4 ontologies are to have a common parent project.
+# The WP4-ontologies subrepository is to be managed by WP4 developers, therefore the parent pom must be kept up to date.
+
+=== SVN subrepository for Ontologies ===
+Ontologies are to be moved (branched and then deleted from their original location) to the following folder 
+
+    http://forge.universaal.org/svn/new_services/trunk/ontologies/
+
+Therefore the structure will look like:
+
+     /trunk
+          /service1
+              /service1.pom
+              /service1.module1
+              /service1.module2
+          /service2
+              /service2.pom
+              /service2.module1
+              …
+          /ontologies
+              /ont.pom
+              /ont.service1
+              /ont.service2
+
+This means that after the ontologies are moved the service.pom file no longer have to contain the ontologies as modules, and therefore should be removed.
+
+=== WP4 Parent Ontology POM ===
+
+The WP4 Parent for all WP4 ontologies is located at http://forge.universaal.org/svn/new_services/trunk/ontologies/ont.pom
+
+This project is itself a child of the WP2 official ontologies root project.
+
+The project has the following identificator:
+
+    <groupId>org.universAAL.ontology.services</groupId>
+    <artifactId>ont.pom</artifactId>
+
+Therefore all WP4 ontologies must change their parent to point to this project (just adding “.services” to groupId).
+
+To maintain the artifact's maven coordinates (groupID, ArtifactID, version) add a groupID tag:
+    <groupId>org.universAAL.ontology</groupId>
+
+This will enable WP4 to be deployed in WP4’s private nexus repository.
+
+Inside this parent project there will be a script that will ease the maintenance of the pom itself, it is the update.bat. This script is to be executed when:
+
+* An ontology is added to the subrepository.
+* An ontology version is changed in the subrepository.
+* An ontology is removed from the subrepository.
+
+And it will automatically manage the “modules” and the “dependency.management” sections of the parent pom. After each update the pom must be checked (for the modifications introduced) and commited to the SVN.
+
+The parent WP4 ontology project will also be imported in the root pom file for WP4 which means now all versions can be removed from each service.pom file, since the version of the ontologies will be resolved through parent inheritance and import.
+
+== Instructions to transfer to new WP4 Ontology Strategy ==
+
+# Branch all ontologies form http://forge.universaal.org/svn/new_services/trunk/myService/ont.myOntology to http://forge.universaal.org/svn/new_services/trunk/ontologies/ont.myOntology
+# Delete form their original SVN location all branched ontologies.
+# Remove any module that points to the removed ontologies in the service.pom.
+# Remove any version in the dependencies from any module (or service.pom’s dependency management section) that depends on the ontologies.
+# Update the svn repo to receive the newly branched ontologies
+# Update the pom files of the ontologies to inherit from the WP4 ontologies parent pom (i.e. add “.services” to the groupId of the parent).
+# Add a groupID tag for common ontologies (ie: <groupId>org.universAAL.ontology</groupId>)
+# After all these changes an install must work, try installing new_services.pom
+# If 8 went ok then commit all the changes.
+
+== Synchronization with WP2 ==
+
+When WP4 ontologies are sufficiently mature and stable, they can be moved to the WP2 ontologies repo (the official ontology repo).
+The steps to perform this transfer (according to the new WP4 strategy) are:
+
+# SVN export the ontology, without including unversioned files, to wherever you got the official ontologies trunk.
+# SVN add the new folder to the version control of ontologies official repository. (try if you can to SVN ignore “.settings”, “.classpath”, “.project”, and “target” files).
+# Remove the “.services” form the parent groupID of your ontology (and the groupID tag, it should be marked as repeated).
+# Update official ont.pom (the same script is already there)
+
+== Strategy between WP2-WP4 ==
+
+This strategy stems from the need of having more communication since WP4 works as client of WP2, being a synergy between both work packages in the sense of WP4 asks for new features and WP2 knows what should be priorized. 
+
+[[https://raw.githubusercontent.com/wiki/universAAL/applications/strategy release.jpg]]
+
+''Figure 2. Strategy between WP2 and WP4''
+
+
+
+== Step 1. What means a new release from WP2 ==
+* A new release coming from WP2 means a new:
+** POM file: uAAL.pom 
+** Updated examples 
+** Short list of changes for each release of the runtime platform 
+** Instructions of how to transfer from one release version to another
+
+== Step 2. New WP2 release in WP4 ==
+{| style="border-collapse: separate; border-spacing: 0; border-width: 1px; border-style: solid; border-color: #000; padding: 0 "
+|-
+! style="border-style: solid; border-width: 0 1px 1px 0"| RELEASE
+! style="border-style: solid; border-width: 0 1px 1px 0"| Runtime Platform Support
+! style="border-style: solid; border-width: 0 1px 1px 0"| DATE
+|-
+| style="border-style: solid; border-width: 0 1px 1px 0"| E.0
+| style="border-style: solid; border-width: 0 1px 1px 0"| 2.0.0
+| style="border-style: solid; border-width: 0 1px 1px 0"| 21.06.2013
+|-
+| style="border-style: solid; border-width: 0 1px 1px 0"| D.0
+| style="border-style: solid; border-width: 0 1px 1px 0"| 1.3.0
+| style="border-style: solid; border-width: 0 1px 1px 0"| 14.12.2012
+|-
+| style="border-style: solid; border-width: 0 1px 1px 0"| C.1
+| style="border-style: solid; border-width: 0 1px 1px 0"| 1.2.1-SNAPSHOT
+| style="border-style: solid; border-width: 0 1px 1px 0"| 15.09.2012
+|-
+| style="border-style: solid; border-width: 0 1px 1px 0"| C.0
+| style="border-style: solid; border-width: 0 1px 1px 0"| 1.2.0
+| style="border-style: solid; border-width: 0 1px 1px 0"| 17.07.2012
+|-
+| style="border-style: solid; border-width: 0 1px 1px 0"| B.1
+| style="border-style: solid; border-width: 0 1px 1px 0"| 1.1.1-SNAPSHOT
+| style="border-style: solid; border-width: 0 1px 1px 0"| 29.05.2012
+|-
+| style="border-style: solid; border-width: 0 1px 1px 0"| B.0
+| style="border-style: solid; border-width: 0 1px 1px 0"| 1.1.0
+| style="border-style: solid; border-width: 0 1px 1px 0"| 27.03.2012
+|}
+
+
+'''LEGEND:'''
+
+* '''RELEASE''', it is the release name to be used in WP4. When a new artifact version is introduced in the current release, it is created a new release version in order to identify changes. It increases the version number (starts in 0), keeping the vowel until next official release.
+* '''Runtime Platform Support''' define the version of the artifacts included in the corresponding release version.
+* '''DATE''' is when the release was released.
+* Table is descending order by '''DATE''', so first row is the active release.
+
+=== How to know that a new release from WP2 is available ===
+* universAAL News
+* Responsible person from WP2 (ALEJANDRO MEDRANO) will contact the prototype manager and T4.2 leader
+
+=== How WP4 partners are informed when there is a new release from WP2 ===
+* The prototype manager and T4.2 leader notifies officially the a new release is available from WP2 to WP4 partners by means of:
+** WP4 scrum 
+** new_services wiki
+** By email to WP4 partners
+
+== Step 3. Where to find release information ==
+* POM file: uAAL.pom [http://forge.universaal.org/svn/support/uAAL.pom]
+* Updated Lighting example [http://forge.universaal.org/svn/support/trunk/samples/lighting]
+* The release history is currently created, they will be available in http://forge.universaal.org/mediawiki/index.php?title=support:RD_Release_History. 
+* Transfer instructions from one release version to another [http://forge.universaal.org/wiki/support:Transfer]
+
+== Step 4. Using a new release in WP4 ==
+
+=== universAAL POMs ===
+* All WP4 AAL services must use the same universAAL platform release.
+** Following figure shows different existing POMs in universAAL and inheritance between them:
+
+[[https://raw.githubusercontent.com/wiki/universAAL/applications/pom.jpg]]
+
+''Figure 3. Hierarchy of POM files in universAAL''
+
+[[https://raw.githubusercontent.com/wiki/universAAL/applications/File_structure.jpg]]
+
+''Figure 4. File structure''
+
+* '''uAAL.pom'''
+** It provides information about licenses, specific repositories, plugins, etc.
+** It is provided by WP2
+** Responsible: Alejandro Medrano (amedrano@lst.tfo.upm.es)
+
+* '''newServices.pom'''
+** It is referenced by each AAL service and defines common info for all AAL applications such as middleware, ontologies, etc.
+** It is provided by WP4
+** Responsible: Alejandro Medrano (amedrano@lst.tfo.upm.es)
+
+* '''''myService.pom'''''
+** Exists one per AAL service where are described artifacts of the service, dependencies with third-party software (weka, drools,…), external repositories and dependencies to other services. i.e. ''Nutritional Advisor'' needs to send SMS, then it uses Personal safety SMS artifact. Here is defined the dependency between Nutritional Advisor and Personal Safety service.
+** It is provided by each service developer
+** Responsible: Each service developer
+
+* '''myModule.pom'''
+** It describes the artifact and dependencies between artifacts of the service or artifacts from other services. In this last case, in the myService pom should be defined (import) the dependency to the owner (service) of the artifact that it wants to use. Here will not be specified version because it is managed in the superior level. i.e. ''MenuManager artifact'' from ''Nutritional Advisor service'' uses SMS module from Personal Safety service. Then, in '''myModuleMenuManager pom''' is specified that MenuManager artifact wants to use SMS artifact from Personal Safety service, and in myServiceNutritionalAdvisor pom is detailed that Nutritional Advisor wants to use an artifact from Personal Safety service.
+** It is provided by each service developer
+** Responsible: Each service developer
+
+[[https://raw.githubusercontent.com/wiki/universAAL/applications/Relationship_poms.jpg]]
+
+''Figure 5. Sample of relationship between poms in universAAL''
+
+=== POMs I need to include in my AAL Service project and where ===
+* SVN root: http://forge.universaal.org/svn/new_services/
+* Next figure shows how it is structured a WP4 AAL Service project in the SVN, what poms and where they must be located: 
+
+[[https://raw.githubusercontent.com/wiki/universAAL/applications/File_structure2.jpg]]
+
+''Figure 6: File structure''
+
+* Concretely, '''myService.pom''' must be located at:
+http://forge.universaal.org/svn/new_services/trunk/MYSERVICE/MYSERVICE.pom/pom.xml 
+* And '''myModule.pom''' must be at:
+http://forge.universaal.org/svn/new_services/trunk/MYSERVICE/ARTIFACT/pom.xml
+
+=== What must be modified in POM files ===
+The following figures show relationships between POMs and what parts must be modified:
+'''LEGEND'''
+* Blue arrow points at relevant info.
+* Red arrow point at info that must be fulfilled/modified by WP4 AAL Service developer/leader.
+* Circles indicate what version must be selected in parent POM to its child POM.  
+
+[[https://raw.githubusercontent.com/wiki/universAAL/applications/POM1.jpg]]
+
+By defining the following in new_services.pom, the scm section will be inherited by all POMs and when the variables are resolved, then the scm is correct.
+
+ <scm>
+    <connection>${svn.base}/${service.name.svn}/${project.artifactId}</connection>
+    <developerConnection>${svn.base}/${service.name.svn}/${project.artifactId}</developerConnection>
+ </scm>
+
+[[https://raw.githubusercontent.com/wiki/universAAL/applications/POM2.jpg]]
+
+myService.myArtifactX must define ''service.name.svn'' property that must be equal to svnServiceName. i.e: As the service folder is named in the SVN.
+
+ <properties>
+     <service.name.svn>nutritional</ service.name.svn >
+ </properties>
+
+[[https://raw.githubusercontent.com/wiki/universAAL/applications/POM3.jpg]]
+
+=== Release planning ===
+When developers need to know what release number must be used in their service implementation or what artifact versions are inside the current release, they must consult this table:
+
+
+''' WP2-WP4 RELEASES'''
+
+{| style="border-collapse: separate; border-spacing: 0; border-width: 1px; border-style: solid; border-color: #000; padding: 0 "
+|-
+! style="border-style: solid; border-width: 0 1px 1px 0"| WP2 - Date
+! style="border-style: solid; border-width: 0 1px 1px 0"| WP2 - Month
+! style="border-style: solid; border-width: 0 1px 1px 0"| WP2 - Version
+! style="border-style: solid; border-width: 0 1px 1px 0"| WP2 - Name
+! style="border-style: solid; border-width: 0 1px 1px 0"| WP4 - Date
+! style="border-style: solid; border-width: 0 1px 1px 0"| WP4 - Milestone
+|-
+| style="border-style: solid; border-width: 0 1px 1px 0"| 14.12.2012
+| style="border-style: solid; border-width: 0 1px 1px 0"| M31
+| style="border-style: solid; border-width: 0 1px 1px 0"| 1.3.0
+| style="border-style: solid; border-width: 0 1px 1px 0"| D.0
+| style="border-style: solid; border-width: 0 1px 1px 0"| 21.12.2012
+| style="border-style: solid; border-width: 0 1px 1px 0"| -
+|-
+| style="border-style: solid; border-width: 0 1px 1px 0"| after 17.07.2012
+| style="border-style: solid; border-width: 0 1px 1px 0"| M32
+| style="border-style: solid; border-width: 0 1px 1px 0"| 1.2.1-SNAPSHOT
+| style="border-style: solid; border-width: 0 1px 1px 0"| C.1
+| style="border-style: solid; border-width: 0 1px 1px 0"| 2.11.2012
+| style="border-style: solid; border-width: 0 1px 1px 0"| -
+|-
+| style="border-style: solid; border-width: 0 1px 1px 0"| 17.07.2012
+| style="border-style: solid; border-width: 0 1px 1px 0"| M30
+| style="border-style: solid; border-width: 0 1px 1px 0"| 1.2.0
+| style="border-style: solid; border-width: 0 1px 1px 0"| C.0
+| style="border-style: solid; border-width: 0 1px 1px 0"| 21.09.2012
+| style="border-style: solid; border-width: 0 1px 1px 0"| R1.2
+|-
+| style="border-style: solid; border-width: 0 1px 1px 0"| -
+| style="border-style: solid; border-width: 0 1px 1px 0"| M29
+| style="border-style: solid; border-width: 0 1px 1px 0"| 1.1.1-SNAPSHOT
+| style="border-style: solid; border-width: 0 1px 1px 0"| B.1
+| style="border-style: solid; border-width: 0 1px 1px 0"| -
+| style="border-style: solid; border-width: 0 1px 1px 0"| -
+|-
+| style="border-style: solid; border-width: 0 1px 1px 0"| 27.03.2012
+| style="border-style: solid; border-width: 0 1px 1px 0"| M26
+| style="border-style: solid; border-width: 0 1px 1px 0"| 1.1.0
+| style="border-style: solid; border-width: 0 1px 1px 0"| B.0
+| style="border-style: solid; border-width: 0 1px 1px 0"| 05.06.2012
+| style="border-style: solid; border-width: 0 1px 1px 0"| R1.1
+|}
+
+== Step 5. How to report bugs... ==
+===  ...to WP2 ===
+* When it is detected a bug related to the Execution Platform, it must be reported in  the Issue Tracker of the corresponding WP2 gForge project: 
+** universAAL Middleware: http://forge.universaal.org/gf/project/middleware/
+** universAAL UI (UI bus): http://forge.universaal.org/gf/project/uaal_ui/
+** universAAL Context (Context bus): http://forge.universaal.org/gf/project/uaal_context/
+** universAAL Service (Service bus): http://forge.universaal.org/gf/project/service/
+** universAAL Lddi (Local Device Discovery and Integration): http://forge.universaal.org/gf/project/lddi/
+** universAAL Security (Security): http://forge.universaal.org/gf/project/uaalsecurity/
+** universAAL Rinterop (Remote Interoperability): http://forge.universaal.org/gf/project/rinterop/
+* But if you are not sure where to report bugs, send an email to the WP2 leader [mailto:carsten.stockloew@igd.fraunhofer.de Carsten Stocklöw]
+
+=== ...to WP4 AAL Services ===
+When you experience an error in one of the WP4 AAL Service you can report it in the corresponding tracker at:
+* AALfficiency: http://forge.universaal.org/gf/project/new_services/tracker/?action=TrackerItemBrowse&tracker_id=224
+* Agenda and Reminders: http://forge.universaal.org/gf/project/new_services/tracker/?action=TrackerItemBrowse&tracker_id=226
+* Food and Shopping: http://forge.universaal.org/gf/project/new_services/tracker/?action=TrackerItemBrowse&tracker_id=227
+* Health Manager: http://forge.universaal.org/gf/project/new_services/tracker/?action=TrackerItemBrowse&tracker_id=228
+* Help When Outdoor: http://forge.universaal.org/gf/project/new_services/tracker/?action=TrackerItemBrowse&tracker_id=229
+* Long Term Behaviour Analyzer: http://forge.universaal.org/gf/project/new_services/tracker/?action=TrackerItemBrowse&tracker_id=230
+* Medication Manager: http://forge.universaal.org/gf/project/new_services/tracker/?action=TrackerItemBrowse&tracker_id=231
+* Nutritional Advisor: http://forge.universaal.org/gf/project/new_services/tracker/?action=TrackerItemBrowse&tracker_id=232
+* Personal Safety: http://forge.universaal.org/gf/project/new_services/tracker/?action=TrackerItemBrowse&tracker_id=233
+* Security and Safety at home: http://forge.universaal.org/gf/project/new_services/tracker/?action=TrackerItemBrowse&tracker_id=234
+
+= Chapters =
+*[[Home|1 - Introduction to the Development and Integration Strategy]]
+*[[Before development|2 - Before development]]
+*[[During development|3 - During development]] 
+*[[After development|4 - After development]]

@@ -1,0 +1,24 @@
+<span style="font-size: small"> [[Home|<< prev]] </span> <span style="font-size: medium"> | ['''1'''] [[Before development |2]] [[During development |3]] [[After development |4]] | </span> <span style="font-size: small"> [[Before development|next >>]] </span> 
+
+<p align="right">[{{fullurl:{{FULLPAGENAMEE}}|action=pdfbook}} Download all Wiki pages of this project as a PDF book]</p>
+
+<font size="6">Development and Integration Strategy of Innovative uAAL Services</font>
+
+
+__TOC__
+
+
+= Introduction =
+It is a guideline that provides all the information and resource needed to get started developing '''universAAL Services''' using the universAAL platform. This development process is divided in several stages that are showed in the following picture and explained in next chapters. These stages cover from prerequisites until how to deploy a new service and make it available for the rest of uAAL community.
+
+[[https://raw.githubusercontent.com/wiki/universAAL/applications/new services process.jpg]]
+
+''Figure 1. Steps of the development process of uAAL Services''
+
+This guideline gathers information from different sources, expecting to be a quick developer reference but also provides links for those interested on getting in-detail information.
+
+= Chapters =
+*[[Home|1 - Introduction to the Development and Integration Strategy]]
+*[[Before development|2 - Before development]]
+*[[During development|3 - During development]] 
+*[[After development|4 - After development]]
