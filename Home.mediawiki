@@ -11,7 +11,7 @@ __TOC__
 = Introduction =
 It is a guideline that provides all the information and resource needed to get started developing '''universAAL Services''' using the universAAL platform. This development process is divided in several stages that are showed in the following picture and explained in next chapters. These stages cover from prerequisites until how to deploy a new service and make it available for the rest of uAAL community.
 
-[[https://raw.githubusercontent.com/wiki/universAAL/applications/new services process.jpg]]
+[[https://raw.githubusercontent.com/wiki/universAAL/applications/new_services_process.jpg]]
 
 ''Figure 1. Steps of the development process of uAAL Services''
 
