@@ -380,7 +380,7 @@ If your AAL Service needs configuration values to make it runnable, you must use
 The testing strategy defined will be test driven development and continuous integration. Set up the whole running platform to run your code and check that everything works (system level tests). 
 
 * The '''universAAL platform''' code used should be the one available from the Developer Depot Nexus repository. If something doesn't work, [http://forge.universaal.org/gf/project/middleware/tracker/ report as bug!]
-* In the '''new_services GForge''' project exists a tracker per each universAAL service (click [[issue_services | '''here''']] to see an use example applied to WP4), where you can report/suggest:
+* In the '''new_services GForge''' project exists a tracker per each universAAL service (click [[issue services | '''here''']] to see an use example applied to WP4), where you can report/suggest:
 ** Bugs
 ** Support
 ** Patches
