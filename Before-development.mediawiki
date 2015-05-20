@@ -142,7 +142,7 @@ The steps to perform this transfer (according to the new WP4 strategy) are:
 
 This strategy stems from the need of having more communication since WP4 works as client of WP2, being a synergy between both work packages in the sense of WP4 asks for new features and WP2 knows what should be priorized. 
 
-[[https://raw.githubusercontent.com/wiki/universAAL/applications/strategy release.jpg]]
+[[https://raw.githubusercontent.com/wiki/universAAL/applications/strategy_release.jpg]]
 
 ''Figure 2. Strategy between WP2 and WP4''
 
