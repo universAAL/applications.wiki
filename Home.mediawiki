@@ -1,6 +1,6 @@
 <span style="font-size: small"> [[Home|<< prev]] </span> <span style="font-size: medium"> | ['''1'''] [[Before development |2]] [[During development |3]] [[After development |4]] | </span> <span style="font-size: small"> [[Before development|next >>]] </span> 
 
-<p align="right">[{{fullurl:{{FULLPAGENAMEE}}|action=pdfbook}} Download all Wiki pages of this project as a PDF book]</p>
+
 
 <font size="6">Development and Integration Strategy of Innovative uAAL Services</font>
 
