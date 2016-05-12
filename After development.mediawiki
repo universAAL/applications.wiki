@@ -82,7 +82,7 @@ Notice that if we have feature A that is dependent of feature B, and a feature C
 
 Furthermore, this dependencies are only taking into account in runtime.
 
-For further information click [here http://karaf.apache.org/manual/latest-2.3.x/users-guide/provisioning.html].
+For further information click [here http://karaf.apache.org/manual/latest-2.x/users-guide/provisioning.html].
 
 <b>Be careful when you define them as there is a risk of 'cycling' dependencies</b>.
 
@@ -91,7 +91,7 @@ In order to avoid ‘cycling’ dependencies universAAL provides a feature hiera
 
 Currently universAAL has defined a set of repositories thought for different purposes where a hierarchy is established between them:
 
-[[https://raw.githubusercontent.com/wiki/universAAL/applications/feature hierarchy.jpg]]
+[[https://raw.githubusercontent.com/wiki/universAAL/applications/feature_hierarchy.jpg]]
 
 <b>Figure. Hierarchy of universAAL feature repositories</b>
 
@@ -198,7 +198,7 @@ To create a new feature for your application is not difficult. You need to go to
 ** Version: It is up to you
 * Click on finish and you are ready to go (after a while because it could take some time).
 
-[[https://raw.githubusercontent.com/wiki/universAAL/applications/feature project.jpg]]
+[[https://raw.githubusercontent.com/wiki/universAAL/applications/feature_project.jpg]]
 
 <b>Figure. New feature project</b>
 
@@ -232,7 +232,7 @@ To create a new feature for your application is not difficult. You need to go to
 
 * Following universAAL conventions to implement applications you need to modify the pom file in order to add as parent pom
 
-[[https://raw.githubusercontent.com/wiki/universAAL/applications/relationship pom light.jpg]]
+[[https://raw.githubusercontent.com/wiki/universAAL/applications/relationship_pom_light.jpg]]
 
 <b>Figure. Relationship between application features and developments</b>
 
@@ -301,7 +301,7 @@ Run the distribution and enjoy!
 ** uAAL-ctxt.Profiling.Server – The Profiling Server
 ** uAAL – ctxt.Managers
 
-[[https://raw.githubusercontent.com/wiki/universAAL/applications/ctxt feature.jpg]]
+[[https://raw.githubusercontent.com/wiki/universAAL/applications/ctxt_feature.jpg]]
 
 <b>ctxt.karaf.features repository</b>
 
@@ -310,13 +310,13 @@ Run the distribution and enjoy!
 ** uAAL-Security.Authenticator.Profile: For the service authentication itself
 ** uAAL-Security.Authenticator.Dummy: For simulating the authentication service. It is intended for developers, no real environments.
 
-[[https://raw.githubusercontent.com/wiki/universAAL/applications/security feature.jpg]]
+[[https://raw.githubusercontent.com/wiki/universAAL/applications/security_feature.jpg]]
 
 <b>Figure. security.karaf.features repository</b>
 
 lddi.karaf.feature: It includes universAAL-LDDI-KNX feature for the LDDI framework for KNX based on the uAAL-MW
 
-[[https://raw.githubusercontent.com/wiki/universAAL/applications/lddi feature.jpg]]
+[[https://raw.githubusercontent.com/wiki/universAAL/applications/lddi_feature.jpg]]
 
 <b>Figure. lddi.karaf.features repository</b>
 
@@ -329,27 +329,27 @@ lddi.karaf.feature: It includes universAAL-LDDI-KNX feature for the LDDI framewo
 ** uAAL-UI.handler.web.html – The new UI Web handler
 ** uAAL-UI.DM – The UI Dialog Manager
 
-[[https://raw.githubusercontent.com/wiki/universAAL/applications/swing feature.jpg]]
+[[https://raw.githubusercontent.com/wiki/universAAL/applications/swing_feature.jpg]]
 
 <b>Figure. uAAL-UI.handler.gui.swing feature</b>
 
-[[https://raw.githubusercontent.com/wiki/universAAL/applications/classic feature.jpg]]
+[[https://raw.githubusercontent.com/wiki/universAAL/applications/classic_feature.jpg]]
 
 <b>Figure. uAAL-UI.handler.gui.swing.classicLAF feature</b>
 
-[[https://raw.githubusercontent.com/wiki/universAAL/applications/rr feature.jpg]]
+[[https://raw.githubusercontent.com/wiki/universAAL/applications/rr_feature.jpg]]
 
 <b>Figure. uAAL-UI.resource.server feature</b>
 
-[[https://raw.githubusercontent.com/wiki/universAAL/applications/web feature.jpg]]
+[[https://raw.githubusercontent.com/wiki/universAAL/applications/web_feature.jpg]]
 
 <b>Figure. uAAL-UI.handler.web.html feature</b>
 
-[[https://raw.githubusercontent.com/wiki/universAAL/applications/internationalization feature.jpg]]
+[[https://raw.githubusercontent.com/wiki/universAAL/applications/internationalization_feature.jpg]]
 
 <b>Figure. uAAL-UI.Internationalization feature</b>
 
-[[https://raw.githubusercontent.com/wiki/universAAL/applications/dm feature.jpg]]
+[[https://raw.githubusercontent.com/wiki/universAAL/applications/dm_feature.jpg]]
 
 <b>Figure. uAAL-UI.DM feature</b>
 
